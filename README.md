@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Edupulse
 
-## Getting Started
+Empowering Education, Simplified
 
-First, run the development server:
+Multi-tenant school management platform built with Next.js + MongoDB.
+
+## Role Model
+
+- `SUPERADMIN`: creates schools and assigns principal credentials.
+- `PRINCIPAL`: full access inside their own school.
+- `TEACHER`: limited classroom access (subject attendance and assigned class students).
+- `PARENT`: read-only attendance for their own child/children.
+
+## Core SaaS Behavior
+
+- Strict tenant isolation by `schoolId`.
+- Server-side RBAC enforcement on every protected API route.
+- Superadmin onboarding flow via `/api/schools`.
+- JWT auth with httpOnly cookie.
+
+## Tech Stack
+
+- Next.js App Router
+- MongoDB + Mongoose
+- Tailwind CSS
+- jose (JWT)
+
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Configure `.env`:
+
+```env
+MONGODB_URI=your_mongodb_uri
+JWT_SECRET=strong_jwt_secret
+SUPERADMIN_SETUP_KEY=strong_one_time_bootstrap_key
+```
+
+3. Seed demo data:
+
+```bash
+npm run seed
+```
+
+4. Run development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Default Seed Credentials
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- Superadmin: `9000000000 / 123456`
+- Principal: `9000000001 / 123456`
+- Teacher: `9000000002 / 123456`
+- Parent: `9000000003 / 123456`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Optional: First Superadmin Bootstrap API
 
-## Learn More
+If you do not seed, create first superadmin:
 
-To learn more about Next.js, take a look at the following resources:
+`POST /api/auth/bootstrap-superadmin`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```json
+{
+  "setupKey": "SUPERADMIN_SETUP_KEY value",
+  "name": "Platform Owner",
+  "phone": "9000000000",
+  "email": "superadmin@saas.com",
+  "password": "StrongPassword123"
+}
+```
